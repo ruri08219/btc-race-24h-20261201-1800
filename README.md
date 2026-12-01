@@ -43,7 +43,7 @@ the trend:
   non-negative 60-minute return. On the dev window this fires at bar 175,
   just after the early dip bottomed, and then holds to the end.
 - **Dip entry (all-in, separate):** 60-minute return ≤ −130 bps while the
-  close sits ≥ 120 bps below SMA60 — buying a wash-out.
+  close sits ≥ 80 bps below SMA60 — buying a wash-out.
 - **Exits:** a 600 bps trailing stop from the highest close since entry,
   or a 300 bps hard stop below the entry fill price. No forced exit: on a
   rising market the bot stays in.
@@ -52,6 +52,6 @@ the trend:
 **Results** (kit `grade-local`, the ground truth): dev window net PnL
 **+$32.82**, Sharpe 0.0325, max drawdown 1.94%, 1 trade, fees $0.81 —
 above both trend baselines. Stress-tested with the real bot through a
-local replay driver on five windows: dev +$32.82, reversed −$32.16,
-hour-shuffled −$17.88 / −$9.29, halves-swapped −$5.48; worst −$32.16,
+local replay driver on five windows: dev +$32.82, reversed −$22.23,
+hour-shuffled −$17.88 / −$9.29, halves-swapped −$5.48; worst −$22.23,
 max drawdown ≤ 6.06% on every window, far under the 25% guardrail.
