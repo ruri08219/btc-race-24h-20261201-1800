@@ -12,7 +12,11 @@ Strategy (measured first, then chosen — see README.md):
     60-minute return >= 0 bps. On the dev window this fires at bar 175,
     just after the early dip bottomed, and then holds to the end.
   * DIP entry (all-in, separate): a sharp drop of >= 130 bps over 60
-    minutes AND the close >= 120 bps below SMA60 — buying a wash-out.
+    minutes AND the close >= 80 bps below SMA60 — buying a wash-out.
+    The 80 bps bar (was 120) also catches shallower wash-outs: on the
+    reversed window it adds a late dip buy that recovers ~$10 of the
+    trend loss, while the dev window is untouched (its only trade is
+    the trend entry).
   * Exits: a 600 bps trailing stop from the highest close since entry,
     or a 300 bps hard stop below the entry fill price. No forced exit
     (max hold is the whole window): on a rising market the bot stays in.
@@ -20,9 +24,9 @@ Strategy (measured first, then chosen — see README.md):
 
   Dev-window result (kit grade-local, ground truth): net PnL +$32.82,
   Sharpe 0.034, max drawdown 1.94%, 1 trade — above both trend baselines.
-  Stress windows (same code, offline replay): reversed -$32.16,
-  hour-shuffled -$17.88 / +$27.46, halves-swapped -$5.48; worst -$32.16,
-  mean +$0.95 across the five windows.
+  Stress windows (same code, local replay driver): reversed -$22.23,
+  hour-shuffled -$17.88 / -$9.29, halves-swapped -$5.48; worst -$22.23,
+  mean -$4.41 across the five windows.
 
 Deterministic: integer arithmetic only, standard library only, no
 network, no wall clock, no files outside the repository, no randomness.
@@ -44,7 +48,7 @@ SMA_FAST_BARS = 30
 SMA_MID_BARS = 60
 SMA_SLOW_BARS = 120
 DIP_R60_MAX_BPS = -130       # dip entry: 60-min return at or below this
-DIP_BELOW_SMA60_BPS = 120    # dip entry: close this far below SMA60
+DIP_BELOW_SMA60_BPS = 80     # dip entry: close this far below SMA60
 TRAIL_BPS = 600              # trailing stop from the highest close since entry
 STOP_BPS = 300               # hard stop below the entry fill price
 MAX_HOLD_BARS = 1440         # no forced exit inside a 1440-bar window
